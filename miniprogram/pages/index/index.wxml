@@ -1,0 +1,55 @@
+<view class="welcome-page">
+  <view class="deco deco-1"></view>
+  <view class="deco deco-2"></view>
+
+  <view class="content {{isReady ? 'show' : ''}}">
+    <view class="icon-container">
+      <view class="icon-circle">
+        <text class="icon-text">🌿</text>
+      </view>
+    </view>
+
+    <view class="greeting">
+      <text class="greeting-title">我在这里</text>
+    </view>
+
+    <!-- 音乐按钮：放在中间 -->
+    <view class="index-music-wrap">
+      <view class="top-music-btn {{musicPlaying ? 'music-playing' : ''}}" bindtap="openMusicPanel">
+        <text class="top-music-icon">{{musicPlaying ? '♪' : '♩'}}</text>
+      </view>
+    </view>
+
+    <button class="start-btn" bindtap="goToModes">
+      <text>开始倾诉</text>
+    </button>
+  </view>
+
+  <!-- 歌曲选择面板 -->
+  <view class="music-overlay {{showPanel ? 'show' : ''}}" catchtouchmove="preventMove" bindtap="closePanel">
+    <view class="music-panel" catchtap="stopProp">
+      <view class="panel-handle"></view>
+      <view class="panel-header">
+        <text class="panel-title">选择音乐</text>
+        <text class="panel-close" bindtap="closePanel">✕</text>
+      </view>
+      <view class="now-playing-row" wx:if="{{currentSongName}}">
+        <view class="now-dot"></view>
+        <text class="now-label">正在播放</text>
+        <text class="now-name">{{currentSongName}}</text>
+        <view class="panel-play-btn" bindtap="togglePlay">
+          <text class="panel-play-icon">{{musicPlaying ? '❚❚' : '▶'}}</text>
+        </view>
+      </view>
+      <scroll-view class="song-list-wrap" scroll-y="true">
+        <view wx:for="{{filteredSongs}}" wx:key="id" class="song-item {{nowPlaying === item.id ? 'song-active' : ''}}" data-id="{{item.id}}" bindtap="pickSong">
+          <text class="song-play-icon">{{nowPlaying === item.id ? '♪' : '♩'}}</text>
+          <view class="song-info">
+            <text class="song-name">{{item.name}}</text>
+            <text class="song-cat">{{item.catName}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

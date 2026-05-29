@@ -1,0 +1,298 @@
+/* ========================================
+   AI 心理咨询师 - 全局样式
+   暖色系 · 治愈 · 简约
+   ======================================== */
+
+/* 页面通用样式 */
+page {
+  background-color: #FFF8F0;
+  color: #3D3228;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* 通用按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, #C4956A 0%, #D4A574 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 48rpx;
+  padding: 24rpx 64rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  box-shadow: 0 8rpx 24rpx rgba(196, 149, 106, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 4rpx 12rpx rgba(196, 149, 106, 0.2);
+}
+
+/* 淡入动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* 文字通用 */
+.text-muted {
+  color: #B8A08A;
+  font-size: 26rpx;
+}
+
+.text-primary {
+  color: #C4956A;
+}
+
+/* ===== 音乐按钮通用样式 ===== */
+.top-music-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2rpx 12rpx rgba(196, 149, 106, 0.12);
+  border: 1rpx solid rgba(196, 149, 106, 0.1);
+}
+
+.top-music-btn:active {
+  transform: scale(0.9);
+}
+
+.top-music-icon {
+  font-size: 30rpx;
+  color: #C4956A;
+  transition: all 0.3s ease;
+}
+
+.music-playing {
+  background: linear-gradient(135deg, #C4956A 0%, #D4A574 100%) !important;
+  border-color: transparent;
+  box-shadow: 0 4rpx 20rpx rgba(196, 149, 106, 0.3) !important;
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+.music-playing .top-music-icon {
+  color: #FFFFFF !important;
+}
+
+@keyframes iconPulse {
+  0%, 100% { box-shadow: 0 4rpx 20rpx rgba(196, 149, 106, 0.3); }
+  50% { box-shadow: 0 6rpx 30rpx rgba(196, 149, 106, 0.5); }
+}
+
+/* ===== 歌曲选择面板通用样式 ===== */
+.music-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.music-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.music-panel {
+  width: 100%;
+  max-height: 70vh;
+  background: #FFFBF7;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 20rpx 32rpx 60rpx;
+  transform: translateY(100%);
+  transition: transform 0.35s ease;
+  box-shadow: 0 -8rpx 40rpx rgba(0,0,0,0.08);
+}
+
+.music-overlay.show .music-panel {
+  transform: translateY(0);
+}
+
+.panel-handle {
+  width: 48rpx;
+  height: 4rpx;
+  background: #E8DDD4;
+  border-radius: 2rpx;
+  margin: 0 auto 24rpx;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.panel-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #3D3228;
+}
+
+.panel-close {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #B8A08A;
+}
+
+.now-playing-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: rgba(196, 149, 106, 0.08);
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.now-dot {
+  width: 8rpx;
+  height: 8rpx;
+  background: #7EB8A0;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.now-label {
+  font-size: 22rpx;
+  color: #C4956A;
+}
+
+.now-name {
+  font-size: 24rpx;
+  color: #3D3228;
+  font-weight: 500;
+}
+
+/* 分类标签 */
+.cat-tabs {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+  overflow-x: auto;
+  padding-bottom: 4rpx;
+}
+
+.cat-tab {
+  padding: 10rpx 24rpx;
+  border-radius: 28rpx;
+  font-size: 24rpx;
+  color: #B8A08A;
+  background: #F5EDE6;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.cat-tab:active {
+  transform: scale(0.95);
+}
+
+.cat-tab.cat-active {
+  background: #C4956A;
+  color: #FFFFFF;
+}
+
+/* 歌曲列表 */
+.song-list-wrap {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.song-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 18rpx 12rpx;
+  border-radius: 12rpx;
+  transition: background 0.2s ease;
+}
+
+.song-item:active {
+  background: #F5EDE6;
+}
+
+.song-item.song-active {
+  background: rgba(196, 149, 106, 0.08);
+}
+
+.song-play-icon {
+  font-size: 24rpx;
+  width: 36rpx;
+  color: #C4956A;
+  flex-shrink: 0;
+}
+
+.song-active .song-play-icon {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.song-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+}
+
+.song-name {
+  font-size: 26rpx;
+  color: #3D3228;
+}
+
+.song-active .song-name {
+  color: #C4956A;
+  font-weight: 500;
+}
+
+.song-cat {
+  font-size: 20rpx;
+  color: #C8B8A8;
+}
+
+/* 面板内暂停/播放按钮 */
+.panel-play-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #C4956A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.panel-play-btn:active {
+  transform: scale(0.9);
+}
+
+.panel-play-icon {
+  font-size: 20rpx;
+  color: #FFFFFF;
+}

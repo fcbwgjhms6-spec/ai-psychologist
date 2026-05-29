@@ -1,0 +1,96 @@
+<view class="chat-page">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <text class="nav-back-icon">◀</text>
+    </view>
+    <view class="nav-title">
+      <view class="top-music-btn {{musicPlaying ? 'music-playing' : ''}}" bindtap="openMusicPanel">
+        <text class="top-music-icon">{{musicPlaying ? '♪' : '♩'}}</text>
+      </view>
+      <text class="nav-mode-tag">{{modeName}}</text>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="message-list" scroll-y="true" scroll-x="{{false}}" scroll-with-animation="{{true}}" scroll-into-view="{{scrollToId}}" upper-threshold="0">
+    <view class="message-container">
+      <!-- 顶部永久间距 -->
+      <view class="chat-top-spacer"></view>
+
+      <block wx:if="{{messages.length === 0}}">
+        <view class="empty-state fade-in">
+          <view class="empty-icon">🌿</view>
+          <text class="empty-title">{{welcomeText}}</text>
+          <text class="empty-desc">试着说说你此刻的感受</text>
+          <view class="suggestion-tags">
+            <view wx:for="{{suggestions}}" wx:key="index" class="tag" data-text="{{item}}" bindtap="useSuggestion">{{item}}</view>
+          </view>
+        </view>
+      </block>
+
+      <block wx:for="{{messages}}" wx:key="id">
+        <view class="message-item {{item.role === 'user' ? 'user-msg' : 'ai-msg'}} {{item.animation ? 'msg-in' : ''}}">
+          <block wx:if="{{item.role === 'assistant'}}">
+            <view class="avatar ai-avatar">🌿</view>
+          </block>
+          <view class="bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-ai'}}">
+            <text class="bubble-text">{{item.content}}</text>
+          </view>
+        </view>
+      </block>
+
+      <view class="message-item ai-msg" wx:if="{{isThinking}}">
+        <view class="avatar ai-avatar">🌿</view>
+        <view class="bubble bubble-ai typing-indicator">
+          <view class="typing-dot dot-1">●</view>
+          <view class="typing-dot dot-2">●</view>
+          <view class="typing-dot dot-3">●</view>
+        </view>
+      </view>
+
+      <view id="scroll-bottom"></view>
+    </view>
+  </scroll-view>
+
+  <view class="error-toast {{showError ? 'error-show' : ''}}">
+    <text class="error-text">{{errorMessage}}</text>
+  </view>
+
+  <view class="input-area">
+    <view class="input-wrapper">
+      <input class="chat-input" type="text" placeholder="输入你想说的…" placeholder-class="input-placeholder" value="{{inputValue}}" bindinput="onInput" bindconfirm="sendMessage" confirm-type="send" disabled="{{isThinking}}" maxlength="2000" />
+      <view class="send-btn {{inputValue.trim() && !isThinking ? 'send-btn-active' : ''}}" catchtap="sendMessage">
+        <text class="send-icon">➤</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 歌曲选择面板 -->
+  <view class="music-overlay {{showPanel ? 'show' : ''}}" catchtouchmove="preventMove" bindtap="closePanel">
+    <view class="music-panel" catchtap="stopProp">
+      <view class="panel-handle"></view>
+      <view class="panel-header">
+        <text class="panel-title">选择音乐</text>
+        <text class="panel-close" bindtap="closePanel">✕</text>
+      </view>
+      <view class="now-playing-row" wx:if="{{currentSongName}}">
+        <view class="now-dot"></view>
+        <text class="now-label">正在播放</text>
+        <text class="now-name">{{currentSongName}}</text>
+        <view class="panel-play-btn" bindtap="togglePlay">
+          <text class="panel-play-icon">{{musicPlaying ? '❚❚' : '▶'}}</text>
+        </view>
+      </view>
+      <scroll-view class="song-list-wrap" scroll-y="true">
+        <view wx:for="{{filteredSongs}}" wx:key="id" class="song-item {{nowPlaying === item.id ? 'song-active' : ''}}" data-id="{{item.id}}" bindtap="pickSong">
+          <text class="song-play-icon">{{nowPlaying === item.id ? '♪' : '♩'}}</text>
+          <view class="song-info">
+            <text class="song-name">{{item.name}}</text>
+            <text class="song-cat">{{item.catName}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

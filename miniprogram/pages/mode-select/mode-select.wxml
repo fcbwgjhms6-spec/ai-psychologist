@@ -1,0 +1,91 @@
+<view class="page">
+  <view class="deco deco-1"></view>
+  <view class="deco deco-2"></view>
+
+  <view class="back-btn" bindtap="goBack">
+    <text class="back-icon">◀</text>
+  </view>
+
+  <view class="content {{isReady ? 'show' : ''}}">
+    <view class="header">
+      <text class="greeting">今天感觉怎么样？</text>
+      <text class="subtitle">选一个你需要的陪伴方式</text>
+      <view class="mode-music-wrap">
+        <view class="top-music-btn {{musicPlaying ? 'music-playing' : ''}}" bindtap="openMusicPanel">
+          <text class="top-music-icon">{{musicPlaying ? '♪' : '♩'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="mode-list">
+      <view class="mode-card" data-mode="free" bindtap="chooseMode">
+        <view class="mode-emoji">💬</view>
+        <view class="mode-info">
+          <text class="mode-name">自由倾诉</text>
+          <text class="mode-desc">心里有话想说，静静陪着你</text>
+        </view>
+        <text class="mode-arrow">→</text>
+      </view>
+      <view class="mode-card" data-mode="vent" bindtap="chooseMode">
+        <view class="mode-emoji">😤</view>
+        <view class="mode-info">
+          <text class="mode-name">情绪发泄</text>
+          <text class="mode-desc">生气、难过、委屈，都可以说出来</text>
+        </view>
+        <text class="mode-arrow">→</text>
+      </view>
+      <view class="mode-card" data-mode="solve" bindtap="chooseMode">
+        <view class="mode-emoji">🧠</view>
+        <view class="mode-info">
+          <text class="mode-name">解决烦恼</text>
+          <text class="mode-desc">一起梳理问题，找到新视角</text>
+        </view>
+        <text class="mode-arrow">→</text>
+      </view>
+      <view class="mode-card" data-mode="relax" bindtap="chooseMode">
+        <view class="mode-emoji">🧘</view>
+        <view class="mode-info">
+          <text class="mode-name">正念放松</text>
+          <text class="mode-desc">深呼吸，回到当下，放松身心</text>
+        </view>
+        <text class="mode-arrow">→</text>
+      </view>
+      <view class="mode-card" data-mode="explore" bindtap="chooseMode">
+        <view class="mode-emoji">🔍</view>
+        <view class="mode-info">
+          <text class="mode-name">探索自我</text>
+          <text class="mode-desc">更了解自己的内心世界</text>
+        </view>
+        <text class="mode-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 歌曲选择面板 -->
+  <view class="music-overlay {{showPanel ? 'show' : ''}}" catchtouchmove="preventMove" bindtap="closePanel">
+    <view class="music-panel" catchtap="stopProp">
+      <view class="panel-handle"></view>
+      <view class="panel-header">
+        <text class="panel-title">选择音乐</text>
+        <text class="panel-close" bindtap="closePanel">✕</text>
+      </view>
+      <view class="now-playing-row" wx:if="{{currentSongName}}">
+        <view class="now-dot"></view>
+        <text class="now-label">正在播放</text>
+        <text class="now-name">{{currentSongName}}</text>
+        <view class="panel-play-btn" bindtap="togglePlay">
+          <text class="panel-play-icon">{{musicPlaying ? '❚❚' : '▶'}}</text>
+        </view>
+      </view>
+      <scroll-view class="song-list-wrap" scroll-y="true">
+        <view wx:for="{{filteredSongs}}" wx:key="id" class="song-item {{nowPlaying === item.id ? 'song-active' : ''}}" data-id="{{item.id}}" bindtap="pickSong">
+          <text class="song-play-icon">{{nowPlaying === item.id ? '♪' : '♩'}}</text>
+          <view class="song-info">
+            <text class="song-name">{{item.name}}</text>
+            <text class="song-cat">{{item.catName}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>
